@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="terminal"></div>
+    <div class="terminal-header">
+        <div class="terminal-title">sqli one</div>
+    </div>
+    <div class="terminal-body">
+        <p>Welcome to the sqli question one portal.</p>
+    </div>
+
+
+    <div class="terminal-body">
+        <p>
+            Flag: <span class="flag">flag{hey_I_am_hacker_right?}</span>
+        </p>
+    </div>
+
+    <div class="terminal-footer">
+        <p>
+            <a href="{% url 'home' %}">Home</a>
+        </p>
+    </div>
+</div>
+
+
+{% endblock %}

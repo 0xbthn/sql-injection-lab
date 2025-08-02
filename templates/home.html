@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="terminal-header">
+    <div class="terminal-title">Welcome to the 0xbthn SQLi Portal</div>
+</div>
+<div class="terminal-body">
+    <p>
+        <strong>Welcome!</strong> <br>
+        You have just entered the <span style="color:#00ff00;">0xbthn SQL Injection (SQLi) Challenge Portal</span>.<br>
+        Here, you can safely learn and practice web security by exploring real-world SQL injection vulnerabilities in a controlled, educational environment.
+    </p>
+    <ul>
+        <li>
+            <strong>What is SQL Injection?</strong><br>
+            SQL injection is a critical web security vulnerability that allows attackers to manipulate the queries an application sends to its database. By tampering with input fields, attackers may access, modify, or delete data they should not be able to reach.
+        </li>
+        <li>
+            <strong>How does this portal work?</strong><br>
+            You will find a series of interactive challenges, each simulating a unique SQL injection scenario. Your mission: identify and exploit these vulnerabilities to uncover hidden flags!
+        </li>
+        <li>
+            <strong>Who is this for?</strong><br>
+            This portal is perfect for beginners and intermediate learners interested in web security, penetration testing, or ethical hacking. No prior experience required—just curiosity and a willingness to learn.
+        </li>
+        <li>
+            <strong>How to get started?</strong><br>
+            Use the navigation bar above to explore the available challenges. Each challenge includes a brief description and a specific goal. Try to capture the flag for each one!
+        </li>
+        <li>
+            <strong>Important Notice:</strong><br>
+            All activities on this portal are strictly for educational purposes. Never attempt these techniques on systems you do not own or have explicit permission to test.
+        </li>
+    </ul>
+    <div style="margin-top: 2em;">
+        <strong>Ready to begin?</strong>
+        <ul>
+            <li>Start your first challenge: <a href="{% url 'appsqli1:vuln_login' %}"><strong>SQLi One</strong></a></li>
+            <li>Try the second challenge: <a href="{% url 'appsqli2:vuln_user_search' %}"><strong>SQLi Two</strong></a></li>
+            <li>Test your skills on the third challenge: <a href="{% url 'appsqli3:vuln_sqli3_login' %}"><strong>SQLi Three</strong></a></li>
+        </ul>
+    </div>
+    <p style="margin-top:2em; color:#888;">
+        Good luck, and have fun hacking (safely)!
+    </p>
+</div>
+{% endblock %}

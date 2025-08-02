@@ -1,0 +1,50 @@
+{% include 'base.html' %}
+
+{% block content %}
+
+<div class="login-container" style="max-width: 400px; margin: 40px auto; padding: 24px; border: 1px solid #ccc; border-radius: 8px; background: #fafafa;">
+    <h1 style="text-align: center;">Login</h1>
+
+    <!-- Show the users_list table for demonstration purposes -->
+    {% if users_list %}
+        <div style="margin-bottom: 20px;">
+            <h3 style="text-align: center; color: #333;">User List</h3>
+            <table style="width: 100%; border-collapse: collapse; background: #fff;">
+                <thead>
+                    <tr>
+                        <th style="border: 1px solid #bbb; padding: 6px;">Username</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users_list %}
+                        <tr>
+                            <td style="border: 1px solid #bbb; padding: 6px;">{{ user.username }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+
+    {% if message %}
+        <div style="color: {% if message == 'Login successful!' %}green{% else %}red{% endif %}; text-align: center; margin-bottom: 16px;">
+            {{ message }}
+        </div>
+    {% endif %}
+
+    <form method="get" action="{% url 'appsqli3:vuln_sqli3_login' %}" style="display: flex; flex-direction: column; gap: 12px;">
+        <input type="text" name="username" placeholder="Username" required style="padding: 8px; border-radius: 4px; border: 1px solid #bbb;">
+        <input type="password" name="password" placeholder="Password" required style="padding: 8px; border-radius: 4px; border: 1px solid #bbb;">
+        <button type="submit" style="padding: 10px; border-radius: 4px; background: #007bff; color: #fff; border: none; font-weight: bold;">Login</button>
+    </form>
+    <div style="margin-top: 18px; text-align: center; color: #888; font-size: 0.95em;">
+        <p>Only GET method is used for login.</p>
+        <p>Try to login with your credentials.</p>
+    </div>
+
+</div>
+
+<br>
+
+
+{% endblock %}

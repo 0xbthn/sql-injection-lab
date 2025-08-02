@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="terminal-header">
+        <div class="terminal-title">sqli two</div>
+    </div>
+    <div class="terminal-body">
+        <h2>User Search</h2>
+        <form method="get" style="margin-bottom: 20px;">
+            <input type="text" name="username" placeholder="Search username" value="{{ request.GET.username|default_if_none:'' }}">
+            <button type="submit">Search</button>
+        </form>
+        {% if output %}
+            <div>
+                <strong>Results:</strong>
+                <ul>
+                    {% for user in output %}
+                        <li>{{ user }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% elif request.GET.username %}
+            <div>
+                <em>No users found.</em>
+            </div>
+        {% endif %}
+    </div>
+    <div class="terminal-footer">
+        <p>
+            <a href="{% url 'home' %}">Home</a>
+        </p>
+    </div>
+{% endblock %}

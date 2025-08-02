@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>0xbthn sqli portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Hacker style fonts and icons -->
+    <link href="https://fonts.googleapis.com/css?family=Fira+Mono:400,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #181818 0%, #232323 100%);
+            color: #39ff14;
+            font-family: 'Fira Mono', 'Consolas', monospace;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .flag {
+            color: #39ff14;
+            font-weight: bold;
+        }
+        header {
+            background: #0a0a0a;
+            padding: 30px 0 10px 0;
+            text-align: center;
+            border-bottom: 2px solid #39ff14;
+            box-shadow: 0 0 30px #39ff1444;
+            position: relative;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.8em;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px #39ff14, 0 0 40px #39ff14;
+            font-family: 'Fira Mono', 'Consolas', monospace;
+            display: inline-block;
+            animation: flicker 2.5s infinite alternate;
+        }
+        header .hacker-icon {
+            font-size: 3.2em;
+            color: #39ff14;
+            margin-right: 15px;
+            filter: drop-shadow(0 0 8px #39ff14);
+        }
+        @keyframes flicker {
+            0%, 100% { opacity: 1; text-shadow: 0 0 20px #39ff14, 0 0 40px #39ff14; }
+            45% { opacity: 0.85; text-shadow: 0 0 10px #39ff14, 0 0 20px #39ff14; }
+            50% { opacity: 0.7; text-shadow: 0 0 30px #39ff14, 0 0 60px #39ff14; }
+            55% { opacity: 0.85; text-shadow: 0 0 10px #39ff14, 0 0 20px #39ff14; }
+        }
+        nav {
+            background: #181818;
+            padding: 12px 0 10px 0;
+            text-align: center;
+            border-bottom: 1.5px solid #39ff14;
+            box-shadow: 0 2px 10px #39ff1422;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+        }
+        nav a {
+            color: #39ff14;
+            text-decoration: none;
+            margin: 0 28px;
+            font-weight: bold;
+            transition: color 0.2s, text-shadow 0.2s;
+            text-shadow: 0 0 6px #39ff1444;
+            position: relative;
+        }
+        nav a:before {
+            content: "\f054";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 0.7em;
+            margin-right: 7px;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+        nav a:hover {
+            color: #fff;
+            text-shadow: 0 0 12px #39ff14, 0 0 24px #39ff14;
+        }
+        nav a:hover:before {
+            opacity: 1;
+        }
+        main {
+            padding: 50px 20px 80px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .terminal {
+            background: #181c18;
+            border: 2px solid #39ff14;
+            border-radius: 7px;
+            padding: 28px 24px 24px 24px;
+            font-size: 1.13em;
+            box-shadow: 0 0 40px #39ff1433, 0 0 8px #000;
+            margin-top: 35px;
+            position: relative;
+        }
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .terminal-led {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 7px;
+            background: #39ff14;
+            box-shadow: 0 0 8px #39ff14, 0 0 2px #fff;
+            animation: led-blink 1.2s infinite alternate;
+        }
+        @keyframes led-blink {
+            0% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+        .terminal-title {
+            font-size: 1.1em;
+            color: #39ff14;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: 0 0 6px #39ff14;
+        }
+        ::selection {
+            background: #39ff14;
+            color: #181818;
+        }
+        /* Glitch effect for hacker vibes */
+        .glitch {
+            color: #39ff14;
+            position: relative;
+            animation: glitch 1.2s infinite linear alternate-reverse;
+        }
+        @keyframes glitch {
+            0% { text-shadow: 2px 0 #00ffea, -2px 0 #ff00c8; }
+            20% { text-shadow: -2px 2px #00ffea, 2px -2px #ff00c8; }
+            40% { text-shadow: 2px -2px #00ffea, -2px 2px #ff00c8; }
+            60% { text-shadow: -2px 0 #00ffea, 2px 0 #ff00c8; }
+            80% { text-shadow: 2px 2px #00ffea, -2px -2px #ff00c8; }
+            100% { text-shadow: 0 0 8px #39ff14, 0 0 16px #39ff14; }
+        }
+        /* Scrollbar styling for terminal look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            background: #222;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #39ff14;
+            border-radius: 4px;
+        }
+        footer {
+            background: #0a0a0a;
+            color: #39ff14;
+            text-align: center;
+            padding: 15px 0 10px 0;
+            border-top: 2px solid #39ff14;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+            font-size: 1em;
+            letter-spacing: 1px;
+            box-shadow: 0 -2px 20px #39ff1444;
+            z-index: 10;
+        }
+        /* Matrix rain effect */
+        .matrix {
+            pointer-events: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            opacity: 0.18;
+        }
+    </style>
+</head>
+<body>
+    <canvas class="matrix"></canvas>
+    <header>
+        <span class="hacker-icon"><i class="fa-solid fa-user-secret"></i></span>
+        <h1 class="">&#60;0xbthn sqli portal&#62;</h1>
+    </header>
+    <nav>
+        <a href="{% url 'appsqli1:vuln_login' %}">sqli one</a>
+        <a href="{% url 'appsqli2:vuln_user_search' %}">sqli two</a>
+        <a href="{% url 'appsqli3:vuln_sqli3_login' %}">sqli three</a>
+        <a href="{% url 'home' %}"><i class="fa-solid fa-house"></i> Home</a>
+    </nav>
+    <main>
+        <div class="terminal">
+            <div class="terminal-header">
+                <span class="terminal-led"></span>
+                <span class="terminal-title">Hacker Terminal</span>
+            </div>
+            {% block content %}
+            <!-- Main content goes here -->
+            {% endblock %}
+        </div>
+    </main>
+    <footer>
+        <!-- All comments in code structures are in English. -->
+        &copy; 2025 0xbthn sqli portal. For educational purposes only.
+    </footer>
+    <script>
+        // Matrix rain effect for hacker portal
+        const canvas = document.querySelector('.matrix');
+        const ctx = canvas.getContext('2d');
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+        const letters = "Hello Guys follow me my youtube channel https://www.youtube.com/@0xbthn @#$%&*";
+        const fontSize = 18;
+        const columns = Math.floor(width / fontSize);
+        const drops = [];
+        for (let x = 0; x < columns; x++) {
+            drops[x] = Math.random() * height / fontSize;
+        }
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(24,24,24,0.18)";
+            ctx.fillRect(0, 0, width, height);
+            ctx.font = fontSize + "px 'Fira Mono', monospace";
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillStyle = "#39ff14";
+                ctx.shadowColor = "#39ff14";
+                ctx.shadowBlur = 8;
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                ctx.shadowBlur = 0;
+                if (Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 50);
+        window.addEventListener('resize', () => {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        });
+    </script>
+</body>
+</html>
